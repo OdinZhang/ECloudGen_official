@@ -62,7 +62,7 @@ For storage estimation, 1000 protein-ligand pairs with h5 format occupy 597 M sp
 **A common problem of generate_pktlig_data.py is that you do not properly set the xtb command path.** 
 
 ### Prepare data for **ECloudDecipher** from smiles txt or crossdock
-You can download the raw data or processed data from the [this link](https://drive.google.com/drive/folders/1CzwxmTpjbrt83z_wBzcQncq84OVDPurM). 
+You can download the raw data or processed data from the [this link](https://zenodo.org/records/16846544). 
 
 ```
 # prepare the ecloud from smiles info 
