@@ -46,10 +46,6 @@ tar -xzvf crossdocked_pocket10.tar.gz
 # Then follow the ./dataset/readme.md for processing protein-ligand dataset from scratch. 
 ```
 
-### ECloudDecipher dataset preparation. 
-
-Download crossdock_dataset and unzip.
-
 ```shell
 # modify the data path at generate_pktlig_data.py
 # process small data for understanding training process
@@ -66,6 +62,7 @@ For storage estimation, 1000 protein-ligand pairs with h5 format occupy 597 M sp
 **A common problem of generate_pktlig_data.py is that you do not properly set the xtb command path.** 
 
 ### Prepare data for **ECloudDecipher** from smiles txt or crossdock
+You can download the raw data or processed data from the [this link](https://drive.google.com/drive/folders/1CzwxmTpjbrt83z_wBzcQncq84OVDPurM). 
 
 ```
 # prepare the ecloud from smiles info 
@@ -95,10 +92,14 @@ You can download the [pretrained checkpoints](https://zenodo.org/records/1493543
 python generate_from_pdb.py --pdb_file pdb_file ./play_around/peptide_example/7ux5_protein.pdb --lig_file ./play_around/peptide_example/7ux5_peptide.sdf --outputs_dir results
 ```
 
-Generate from ECloud, ECloud can be from ECloudDiff module or from the hit ligands. 
+Generate from ECloud, which can be sampled from the ECloudDiff module or derived from hit ligands, with or without protein pocket constraints.
 
 ```shell
-python generate_from_ecloud.py --input_ecloud play_around/example/BRD4_gen_ecloud.npy --model model_ckpts/ecloud_smiles_67.pkl --num_gen 100 --batch_size 32 --noise 0.6 --output output/test.sdf
+# without pocket
+python generate_from_ecloud.py --input_data play_around/example/BRD4_gen_ecloud.npy --model model_ckpts/ecloudgen_decipher_ckpt --num_gen 100 --batch_size 32 --noise 0.6 --output output/test_no_pocket.sdf
+
+# with pocket
+python generate_from_ecloud.py --input_data play_around/example/demo_with_pocket.h5 --model model_ckpts/ecloudgen_decipher_ckpt --num_gen 100 --batch_size 32 --noise 0.6 --output output/test_with_pocket.sdf --with_pocket
 ```
 
 ## Optimization 
